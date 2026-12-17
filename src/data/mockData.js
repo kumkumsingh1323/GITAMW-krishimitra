@@ -233,3 +233,103 @@ export const stateDistrictData = [
   { district: 'Medak', supply: 90, demand: 55, topCrop: 'Maize' },
   { district: 'Karimnagar', supply: 45, demand: 80, topCrop: 'Cotton' },
 ];
+
+export const demoProfiles = {
+  farmer: {
+    name: 'Ravi Kumar',
+    village: 'Palamuru',
+    district: 'Nalgonda',
+    state: 'Telangana',
+    trustScore: 87,
+    phone: '+91 98765 43210',
+  },
+  business: {
+    name: 'Sri Lakshmi Traders',
+    village: 'Suryapet',
+    district: 'Suryapet',
+    state: 'Telangana',
+    trustScore: 92,
+    businessType: 'Wholesale produce buyer',
+  },
+  restaurant: {
+    name: 'Green Eats Kitchen',
+    village: 'Hyderabad',
+    district: 'Hyderabad',
+    state: 'Telangana',
+    trustScore: 94,
+    cuisine: 'South Indian and multi-cuisine',
+  },
+  processing: {
+    name: 'AgroProcess Unit',
+    village: 'Kodad',
+    district: 'Suryapet',
+    state: 'Telangana',
+    trustScore: 89,
+  },
+  transport: {
+    name: 'Raju Transport',
+    village: 'Miryalaguda',
+    district: 'Nalgonda',
+    state: 'Telangana',
+    trustScore: 91,
+  },
+  customer: {
+    name: 'Ananya Reddy',
+    village: 'Banjara Hills',
+    district: 'Hyderabad',
+    state: 'Telangana',
+    trustScore: 96,
+  },
+  village: {
+    name: 'Savitri Devi',
+    village: 'Rampur',
+    district: 'Nalgonda',
+    state: 'Telangana',
+    trustScore: 88,
+  },
+  district: {
+    name: 'Nalgonda Agriculture Office',
+    village: 'Nalgonda',
+    district: 'Nalgonda',
+    state: 'Telangana',
+    trustScore: 99,
+  },
+  state: {
+    name: 'Telangana Agriculture Department',
+    village: 'Hyderabad',
+    district: 'Hyderabad',
+    state: 'Telangana',
+    trustScore: 99,
+  },
+  admin: {
+    name: 'KRISHAMITRA Admin',
+    village: 'Hyderabad',
+    district: 'Hyderabad',
+    state: 'Telangana',
+    trustScore: 100,
+  },
+};
+
+export const showcaseData = {
+  mandiPrices: [
+    { crop: 'Tomato', price: 27, change: 5, market: 'Suryapet' },
+    { crop: 'Onion', price: 18, change: 1, market: 'Hyderabad APMC' },
+    { crop: 'Chilli', price: 92, change: 4, market: 'Guntur' },
+    { crop: 'Rice', price: 45, change: -2, market: 'Nalgonda' },
+  ],
+  restaurantSupply: [
+    { item: 'Tomatoes', quantity: '20 kg', supplier: 'Ravi Kumar', eta: '6:00 AM', status: 'Confirmed' },
+    { item: 'Spinach', quantity: '5 kg', supplier: 'Lakshmi Devi', eta: '6:30 AM', status: 'En route' },
+    { item: 'Onions', quantity: '15 kg', supplier: 'Suresh Goud', eta: '5:30 AM', status: 'Confirmed' },
+  ],
+  transportJobs: [
+    { id: 'KM-1041', pickup: 'Ravi Farm, Palamuru', drop: 'Sri Lakshmi Traders, Suryapet', load: '500 kg', earning: '₹850', status: 'In transit' },
+    { id: 'KM-1042', pickup: 'Lakshmi Farm, Miryalaguda', drop: 'Green Eats, Hyderabad', load: '320 kg', earning: '₹1,180', status: 'Pickup ready' },
+  ],
+  platformMetrics: [
+    { label: 'Active farmers', value: '24,180', trend: '+8.4%' },
+    { label: 'Verified buyers', value: '1,248', trend: '+12.1%' },
+    { label: 'Produce traded', value: '480 tonnes', trend: '+18.6%' },
+    { label: 'Wastage reduced', value: '35%', trend: '+6.2%' },
+  ],
+};

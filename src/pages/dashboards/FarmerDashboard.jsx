@@ -2,9 +2,10 @@ import React, { useState, useRef } from 'react';
 import {
   TrendingUp, Zap, CloudRain, Shield, Plus, Trash2,
   Upload, CheckCircle, AlertTriangle, Send, Leaf, Search,
-  Phone, Star, Package, Clock, CheckSquare, AlertCircle
+  Phone, Star, Package, Clock, CheckSquare, AlertCircle, Sprout, Truck, DollarSign
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { IconBadge } from '../../components/ui';
 
 /* ─── Static mock data ─── */
 const MY_CROPS = [
@@ -90,7 +91,7 @@ function HomeSection({ profile, setActiveSection }) {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.9rem', fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>
-            {greeting}, {name} 👋
+            {greeting}, {name}
           </h1>
           <p style={{ color: '#64748B', fontSize: '1rem', marginTop: '0.5rem', lineHeight: 1.7 }}>Here is your farm overview for today.</p>
         </div>
@@ -107,13 +108,13 @@ function HomeSection({ profile, setActiveSection }) {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
         {[
-          { label: 'Active Crops', value: '3', icon: '🌱', color: '#10B981' },
-          { label: 'Ready to Sell', value: '500 kg', icon: '📦', color: '#3B82F6' },
-          { label: "Today's Price", value: '₹27/kg', icon: '💰', color: '#D4A843' },
-          { label: 'Pending Orders', value: '1', icon: '🚚', color: '#F97316' },
+          { label: 'Active Crops', value: '3', icon: Sprout, color: '#10B981' },
+          { label: 'Ready to Sell', value: '500 kg', icon: Package, color: '#3B82F6' },
+          { label: "Today's Price", value: '₹27/kg', icon: DollarSign, color: '#D4A843' },
+          { label: 'Pending Orders', value: '1', icon: Truck, color: '#F97316' },
         ].map((s, i) => (
           <div key={i} className="bg-white rounded-2xl p-5 border-2 shadow-sm" style={{ borderColor: '#D1D5DB' }}>
-            <div className="text-3xl mb-3">{s.icon}</div>
+            <IconBadge icon={s.icon} tone={i === 0 ? 'green' : i === 1 ? 'blue' : i === 2 ? 'saffron' : 'orange'} />
             <div className="text-2xl font-bold text-gray-900 mb-1">{s.value}</div>
             <div className="text-sm text-gray-500 font-medium">{s.label}</div>
           </div>

@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
+import { demoProfiles } from '../data/mockData';
 
 const AuthContext = createContext(null);
 
@@ -32,8 +33,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   const loginAsDemo = (role) => {
-    setUser({ uid: 'demo-user', isDemo: true, displayName: `Demo ${role}` });
-    setProfile({ role, name: `Demo ${role}`, isDemo: true, village: 'Demo Village', district: 'Demo District' });
+    const profile = demoProfiles[role] || demoProfiles.farmer;
+    setUser({ uid: `demo-${role}`, isDemo: true, displayName: profile.name });
+    setProfile({ ...profile, role, isDemo: true });
   };
 
   const logout = () => {

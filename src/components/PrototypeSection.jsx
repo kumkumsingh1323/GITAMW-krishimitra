@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, TrendingUp, TrendingDown, Package, MapPin, Star, Search, Bell, CheckCircle, Clock, Truck, AlertCircle } from 'lucide-react';
+import { ArrowLeft, TrendingUp, TrendingDown, Package, MapPin, Star, Search, Bell, CheckCircle, Clock, Truck, AlertCircle, Building2, Shield } from 'lucide-react';
 
 /* ─── Shared mini-components ─── */
 function SectionPageHeader({ title, desc, onBack }) {
@@ -485,6 +485,57 @@ function AdminManagement({ type }) {
 }
 
 /* --- Marketplace / Platform-wide --- */
+function ProfileOverview() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="flex items-center gap-4 border-b border-gray-100 pb-5">
+          <div className="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-700">
+            <Building2 size={28} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-gray-900">Green Eats Kitchen</h3>
+            <div className="mt-1 text-sm text-gray-500">Restaurant · Hyderabad, Telangana</div>
+            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-1 text-xs font-bold text-green-700">
+              <CheckCircle size={13} /> Verified establishment
+            </span>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5">
+          {[
+            ['Contact', 'Ananya Rao'],
+            ['Mobile', '+91 98480 12640'],
+            ['Email', 'orders@greeneats.in'],
+            ['GST / Registration', '36AABCG4821N1ZV'],
+            ['Daily sourcing', '120 kg / day'],
+            ['Preferred delivery', '5:30 AM – 7:30 AM'],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-xl border border-gray-100 bg-gray-50/60 p-4">
+              <div className="text-xs font-semibold uppercase tracking-wide text-gray-400">{label}</div>
+              <div className="mt-1 text-sm font-bold text-gray-800">{value}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="space-y-5">
+        <div className="rounded-2xl border border-green-100 bg-green-50/70 p-6">
+          <div className="flex items-center gap-2 text-green-800"><Shield size={18} /><strong>Trust profile</strong></div>
+          <div className="mt-4 text-4xl font-bold text-gray-900">94</div>
+          <div className="mt-1 text-sm text-gray-600">Verified sourcing score</div>
+        </div>
+        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <h4 className="font-bold text-gray-900">Sourcing preferences</h4>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {['Tomato', 'Onion', 'Leafy greens', 'Chilli'].map((item) => (
+              <span key={item} className="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Marketplace() {
   return (
     <div>
@@ -506,6 +557,7 @@ function Marketplace() {
    MASTER LOOKUP — maps sectionKey → component
 ═══════════════════════════════════════════════════════ */
 const SECTION_MAP = {
+  'profile': { component: <ProfileOverview />, title: 'Restaurant Profile', desc: 'Review your business details, verification and sourcing preferences.' },
   // Business
   'view-farmers': { component: <BrowseFarmers />, title: 'Browse Farmers', desc: '6 verified farmers available near you.' },
   'search-crops': { component: <SearchCrops />, title: 'Search Crops', desc: 'Find the freshest produce directly from farms.' },

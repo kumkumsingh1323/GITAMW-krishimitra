@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { showcaseData } from '../../data/mockData';
 
 import PrototypeSection from '../../components/PrototypeSection';
 
@@ -34,6 +35,16 @@ function AdminHome({ profile, setActiveSection }) {
             <div className="flex items-center justify-between mb-3">
               <div className="text-2xl">{s.icon}</div>
               <div className="w-2 h-2 rounded-full" style={{ background: s.color }} />
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              {showcaseData.platformMetrics.map((metric) => (
+                <div key={metric.label} className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
+                  <div className="text-xs font-semibold text-gray-500">{metric.label}</div>
+                  <div className="mt-2 text-2xl font-bold text-gray-900">{metric.value}</div>
+                  <div className="mt-1 text-xs font-bold text-green-700">{metric.trend}</div>
+                </div>
+              ))}
             </div>
             <div className="text-2xl font-bold text-gray-900 mb-0.5">{s.value}</div>
             <div className="text-xs text-gray-500">{s.label}</div>

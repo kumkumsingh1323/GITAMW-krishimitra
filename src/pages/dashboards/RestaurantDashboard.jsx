@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { showcaseData } from '../../data/mockData';
 
 import PrototypeSection from '../../components/PrototypeSection';
 
@@ -28,6 +29,21 @@ function RestaurantHome({ profile, setActiveSection }) {
           <p className="text-gray-500 text-sm">Fresh produce sourced directly from verified local farmers.</p>
         </div>
         <button onClick={() => setActiveSection('add-requirements')} className="btn-brand py-2 px-5 text-sm">+ Add Today's Requirement</button>
+      </div>
+
+      <div className="mb-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {showcaseData.mandiPrices.map((item) => (
+          <div key={item.crop} className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-semibold text-gray-700">{item.crop}</span>
+              <span className={item.change >= 0 ? 'text-xs font-bold text-green-700' : 'text-xs font-bold text-red-600'}>
+                {item.change >= 0 ? '+' : ''}{item.change}
+              </span>
+            </div>
+            <div className="mt-1 text-xl font-bold text-gray-900">₹{item.price}/kg</div>
+            <div className="mt-1 text-xs text-gray-500">{item.market}</div>
+          </div>
+        ))}
       </div>
 
       {/* Stats */}

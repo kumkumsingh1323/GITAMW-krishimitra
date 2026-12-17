@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { showcaseData } from '../../data/mockData';
 
 import PrototypeSection from '../../components/PrototypeSection';
 
@@ -35,6 +36,22 @@ function TransportHome({ profile, setActiveSection }) {
             <div className="text-2xl mb-2">{s.icon}</div>
             <div className="text-2xl font-bold text-gray-900 mb-0.5">{s.value}</div>
             <div className="text-xs text-gray-500">{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+        {showcaseData.transportJobs.map((job) => (
+          <div key={job.id} className="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-bold text-gray-800">{job.id}</span>
+              <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700">{job.status}</span>
+            </div>
+            <div className="mt-3 text-sm text-gray-600">{job.pickup} → {job.drop}</div>
+            <div className="mt-3 flex items-center justify-between text-sm">
+              <span className="text-gray-500">{job.load}</span>
+              <strong className="text-sky-700">{job.earning}</strong>
+            </div>
           </div>
         ))}
       </div>

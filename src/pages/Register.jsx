@@ -4,19 +4,22 @@ import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 import { ROLE_DASHBOARD } from '../router/ProtectedRoute';
-import { Leaf, ArrowRight, ArrowLeft, Plus, Trash2, Check, AlertCircle } from 'lucide-react';
+import {
+  ArrowRight, ArrowLeft, Plus, Trash2, Check, AlertCircle, Sprout, Store,
+  UtensilsCrossed, Recycle, Truck, User, Building2, Landmark, Map, ShieldCheck
+} from 'lucide-react';
 
 const roles = [
-  { id: 'farmer',     icon: '👨‍🌾', label: 'Farmer',          desc: 'Sell crops, find buyers, get market prices' },
-  { id: 'business',   icon: '🏪', label: 'Business',         desc: 'Source produce directly from farmers' },
-  { id: 'restaurant', icon: '🍽️', label: 'Restaurant',       desc: 'Fresh daily supply from nearby farms' },
-  { id: 'processing', icon: '♻️', label: 'Processing Unit',  desc: 'Procure raw produce for processing' },
-  { id: 'transport',  icon: '🚚', label: 'Transporter',      desc: 'Provide transport for farm produce' },
-  { id: 'customer',   icon: '👤', label: 'Customer',         desc: 'Buy fresh produce at farm prices' },
-  { id: 'village',    icon: '🏘️', label: 'Village Support',  desc: 'Help onboard farmers in your area' },
-  { id: 'district',   icon: '🏛️', label: 'District Office',  desc: 'Manage district-level agricultural data' },
-  { id: 'state',      icon: '🗺️', label: 'State Office',     desc: 'State-level analytics and oversight' },
-  { id: 'admin',      icon: '🔐', label: 'Admin',            desc: 'Platform management and verification' },
+  { id: 'farmer',     icon: Sprout, label: 'Farmer',          desc: 'Sell crops, find buyers, get market prices' },
+  { id: 'business',   icon: Store, label: 'Business',         desc: 'Source produce directly from farmers' },
+  { id: 'restaurant', icon: UtensilsCrossed, label: 'Restaurant', desc: 'Fresh daily supply from nearby farms' },
+  { id: 'processing', icon: Recycle, label: 'Processing Unit', desc: 'Procure raw produce for processing' },
+  { id: 'transport',  icon: Truck, label: 'Transporter',      desc: 'Provide transport for farm produce' },
+  { id: 'customer',   icon: User, label: 'Customer',         desc: 'Buy fresh produce at farm prices' },
+  { id: 'village',    icon: Building2, label: 'Village Support', desc: 'Help onboard farmers in your area' },
+  { id: 'district',   icon: Landmark, label: 'District Office', desc: 'Manage district-level agricultural data' },
+  { id: 'state',      icon: Map, label: 'State Office',     desc: 'State-level analytics and oversight' },
+  { id: 'admin',      icon: ShieldCheck, label: 'Admin',    desc: 'Platform management and verification' },
 ];
 
 const indianStates = ['Telangana','Andhra Pradesh','Maharashtra','Karnataka','Madhya Pradesh','Rajasthan','Uttar Pradesh','Punjab','Haryana','Tamil Nadu'];
@@ -86,10 +89,6 @@ export default function Register() {
         {/* Header */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 mb-5 no-underline">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, #F4A7C0, #D4A843)' }}>
-              <Leaf size={18} color="white" />
-            </div>
             <span className="font-heading text-lg font-bold"
               style={{ background: 'linear-gradient(135deg, #C9748F, #D4A843)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               KRISHAMITRA
@@ -128,7 +127,9 @@ export default function Register() {
                         <Check size={13} color="white" />
                       </div>
                     )}
-                    <div className="text-4xl mb-3">{r.icon}</div>
+                    <div className="w-12 h-12 rounded-2xl mb-3 flex items-center justify-center" style={{ background: '#dcefe3', color: '#075d39' }}>
+                      {React.createElement(r.icon, { size: 26, strokeWidth: 2 })}
+                    </div>
                     <div className="text-base font-bold text-gray-800 mb-1.5">{r.label}</div>
                     <div className="text-sm text-gray-500 leading-relaxed">{r.desc}</div>
                   </div>
