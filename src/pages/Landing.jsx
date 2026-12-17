@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import Footer from '../components/layout/Footer';
 import { Button, FloatingCard, IconBadge } from '../components/ui';
+import { publicAssetUrl } from '../utils/publicAssets';
 
 const slides = [
   { no: '01', title: 'Grow', body: 'Manage crops, water and field health with local, practical guidance.', icon: Sprout, bg: '#0B6B3A', ink: '#FFF7E8', accent: '#F4A300' },
@@ -27,9 +28,9 @@ const features = [
 ];
 
 const testimonials = [
-  { name: 'Lakshmi Devi', role: 'Tomato farmer, Suryapet', village: 'Suryapet, Telangana', quote: 'A verified buyer offered ₹5 more per kg, only 38 km away. The decision was clear.', image: '/images/testimonials/tomato.jpg', avatar: '/images/testimonials/avatar-1.jpg', initials: 'LD', metric: '+₹5/kg', metricIcon: TrendingUp, fallback: 'linear-gradient(135deg, #fff0e8, #b63a2c)', crop: '🍅' },
-  { name: 'Suresh Goud', role: 'Chilli farmer, Adilabad', village: 'Adilabad, Telangana', quote: 'The crop and selling guidance helped me earn more without guessing.', image: '/images/testimonials/chilli.jpg', avatar: '/images/testimonials/avatar-2.jpg', initials: 'SG', metric: 'Better yield', metricIcon: Sprout, fallback: 'linear-gradient(135deg, #fde6df, #8f1d18)', crop: '🌶️' },
-  { name: 'Rama Rao', role: 'Onion farmer, Nalgonda', village: 'Nalgonda, Telangana', quote: 'I use KRISHAMITRA in Telugu. It is simple enough for my family to use.', image: '/images/testimonials/onion.jpg', avatar: '/images/testimonials/avatar-3.jpg', initials: 'RR', metric: 'Telugu support', metricIcon: Mic, fallback: 'linear-gradient(135deg, #eee6ef, #7a4d78)', crop: '🧅' },
+  { name: 'Lakshmi Devi', role: 'Tomato farmer, Suryapet', village: 'Suryapet, Telangana', quote: 'A verified buyer offered ₹5 more per kg, only 38 km away. The decision was clear.', image: 'images/testimonials/tomato.jpg', avatar: 'images/testimonials/avatar-1.jpg', initials: 'LD', metric: '+₹5/kg', metricIcon: TrendingUp, fallback: 'linear-gradient(135deg, #fff0e8, #b63a2c)', crop: '🍅' },
+  { name: 'Suresh Goud', role: 'Chilli farmer, Adilabad', village: 'Adilabad, Telangana', quote: 'The crop and selling guidance helped me earn more without guessing.', image: 'images/testimonials/chilli.jpg', avatar: 'images/testimonials/avatar-2.jpg', initials: 'SG', metric: 'Better yield', metricIcon: Sprout, fallback: 'linear-gradient(135deg, #fde6df, #8f1d18)', crop: '🌶️' },
+  { name: 'Rama Rao', role: 'Onion farmer, Nalgonda', village: 'Nalgonda, Telangana', quote: 'I use KRISHAMITRA in Telugu. It is simple enough for my family to use.', image: 'images/testimonials/onion.jpg', avatar: 'images/testimonials/avatar-3.jpg', initials: 'RR', metric: 'Telugu support', metricIcon: Mic, fallback: 'linear-gradient(135deg, #eee6ef, #7a4d78)', crop: '🧅' },
 ];
 
 const roles = [
@@ -192,7 +193,7 @@ export default function Landing() {
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
                 style={{ transform: `translate(${pointer.x}px, ${pointer.y}px)` }}
               >
-                <img src="/farmer-hero.jpg" alt="Indian farmer in a crop field" />
+                <img src={publicAssetUrl('farmer-hero.jpg')} alt="Indian farmer in a crop field" />
               </motion.div>
               <FloatingCard icon={TrendingUp} title="Best Price Today" value="₹27/kg" detail="+₹5 vs local mandi" tone="saffron" className="hero-card-one" delay={0.2} />
               <FloatingCard icon={Handshake} title="Verified Buyer" value="38 km away" detail="Sri Lakshmi Traders" tone="green" className="hero-card-two" delay={0.35} />
@@ -300,7 +301,7 @@ export default function Landing() {
                   <div className="testimonial-image" style={{ background: item.fallback }}>
                     <span className="testimonial-crop-fallback" aria-hidden="true">{item.crop}</span>
                     <img
-                      src={item.image}
+                      src={publicAssetUrl(item.image)}
                       alt={`${item.name} working in ${item.village}`}
                       loading="lazy"
                       onError={(event) => { event.currentTarget.style.display = 'none'; }}
@@ -315,7 +316,7 @@ export default function Landing() {
                     <span className="testimonial-avatar-fallback">{item.initials}</span>
                     <img
                       className="testimonial-avatar"
-                      src={item.avatar}
+                      src={publicAssetUrl(item.avatar)}
                       alt={`${item.name}, farmer avatar`}
                       loading="lazy"
                       onError={(event) => { event.currentTarget.style.display = 'none'; }}

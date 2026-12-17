@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Button, IconBadge } from '../components/ui';
+import { publicAssetUrl } from '../utils/publicAssets';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -68,7 +69,7 @@ export default function Login() {
         className="login-photo"
         aria-label="Golden hour farm scene"
       >
-        <img className="login-photo-image" src="/farmer-hero.jpg" alt="Farmer harvesting crops in a golden-hour field" />
+        <img className="login-photo-image" src={publicAssetUrl('farmer-hero.jpg')} alt="Farmer harvesting crops in a golden-hour field" />
         <div className="login-photo-overlay" />
         <div className="login-grain" />
         <div className="login-photo-content">
